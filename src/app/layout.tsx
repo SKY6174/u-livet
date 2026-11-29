@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import PwaInstall from "@/components/common/pwa-install";
 import "./globals.css";
 import Header from "@/components/common/Header";
 import Footer from "@/components/common/Footer";
@@ -13,8 +14,13 @@ export const metadata: Metadata = {
     "U-LiVET — Ulsan Lifelong Vocational Education & Training. 교육과정 신청부터 학습과 경력까지, 울산과학대학교 앵커사업 평생직업교육.",
   icons: {
     icon: { url: "/images/u-livet-favicon.png", type: "image/png" },
+    apple: [{ url: "/pwa/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
+  manifest: "/manifest.webmanifest",
+  applicationName: "U-LiVET",
+  appleWebApp: { capable: true, title: "U-LiVET", statusBarStyle: "default" },
 };
+export const viewport: Viewport = { themeColor: "#105e59" };
 export const dynamic = "force-dynamic";
 export default async function RootLayout({
   children,
@@ -33,6 +39,7 @@ export default async function RootLayout({
             {children}
           </main>
           <Footer />
+          <PwaInstall appName="U-LiVET" color="#105e59" />
         </RoleProvider>
       </body>
     </html>
